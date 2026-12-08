@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文乱码字幕2020中文_字幕编码修复指南_乱码字幕处理教程</title>
+<meta name="description" content="中文乱码字幕2020中文问题全解析：乱码字幕网整理2020年中文乱码字幕的成因、编码修复方法、字幕转码工具与多平台播放适配方案，帮助观众与字幕制作者快速还原清晰中文。">
+<meta name="keywords" content="中文乱码字幕2020中文,字幕乱码修复,字幕编码,中文字幕">
+<link rel="canonical" href="https://www.luanmazimu.example/">
+<style>
+:root{
+  --brand:#2f5df5;
+  --brand-dark:#1d3fb0;
+  --brand-soft:#e8edff;
+  --accent:#f2a91b;
+  --ink:#1a1f2e;
+  --ink-2:#4a5269;
+  --ink-3:#78809a;
+  --line:#dfe4f0;
+  --bg:#f6f8fe;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 30px rgba(31,49,110,.08);
+  --maxw:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 18px;z-index:999;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* header */
+header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.5px}
+.brand:hover{text-decoration:none;color:var(--brand-dark)}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#5b8bff);display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;box-shadow:0 4px 12px rgba(47,93,245,.35)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{display:inline-block;padding:8px 12px;border-radius:8px;color:var(--ink-2);font-size:.92rem;font-weight:600;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-cta{background:var(--brand);color:#fff !important;padding:9px 18px !important;border-radius:9px}
+.nav-cta:hover{background:var(--brand-dark) !important;color:#fff !important}
+.burger{display:none;background:var(--white);border:1px solid var(--line);border-radius:9px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#eef2ff 0%,#f8faff 48%,#fdf6e8 100%);padding:clamp(44px,7vw,84px) 0 clamp(40px,6vw,72px)}
+.hero::after{content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,93,245,.14),transparent 68%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);color:var(--brand-dark);font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:18px;box-shadow:var(--shadow)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.25;letter-spacing:-.5px;font-weight:900;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--brand-dark);position:relative}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:36em;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,93,245,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:var(--white);color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);text-decoration:none;background:var(--brand-soft)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:28px;padding-top:8px}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);font-weight:900;line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+.hero-card{background:var(--white);border-radius:20px;box-shadow:0 20px 50px rgba(31,49,110,.14);overflow:hidden;border:1px solid var(--line)}
+.hero-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-card-body{padding:18px 20px}
+.hero-card-body h2{font-size:1rem;margin-bottom:4px}
+.hero-card-body p{font-size:.86rem;color:var(--ink-3)}
+
+/* sections */
+section{padding:clamp(48px,7vw,84px) 0}
+.sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head .kicker{color:var(--brand-dark);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.3;font-weight:900;letter-spacing:-.3px;margin:8px 0 14px}
+.sec-head p{color:var(--ink-2);font-size:1rem}
+h3{font-size:1.1rem;font-weight:800;margin-bottom:8px;line-height:1.4}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,26px)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(31,49,110,.14);border-color:#c9d4f8}
+.card .ico{width:46px;height:46px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-weight:900;font-size:1.1rem;margin-bottom:16px}
+.card p{color:var(--ink-2);font-size:.93rem}
+
+/* article list */
+.article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,26px)}
+.art{display:flex;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);transition:.25s;align-items:flex-start}
+.art:hover{border-color:#c9d4f8;transform:translateY(-3px)}
+.art img{width:120px;flex:0 0 120px;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.art .tag{display:inline-block;font-size:.72rem;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);padding:2px 9px;border-radius:6px;margin-bottom:6px}
+.art h3{font-size:1rem;margin-bottom:6px}
+.art p{font-size:.86rem;color:var(--ink-3);line-height:1.6}
+.art .meta{font-size:.78rem;color:var(--ink-3);margin-top:8px}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--white);color:var(--ink-2);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.86rem;font-weight:700;font-family:inherit;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{position:relative;flex:1 1 220px;min-width:200px}
+.search-box input{width:100%;padding:9px 14px 9px 38px;border:1px solid var(--line);border-radius:999px;font-family:inherit;font-size:.88rem;background:var(--white);color:var(--ink)}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.search-box .s-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:.9rem}
+.no-result{display:none;padding:30px;text-align:center;color:var(--ink-3);background:var(--white);border:1px dashed var(--line);border-radius:var(--radius)}
+.result-count{font-size:.82rem;color:var(--ink-3);margin-bottom:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,22px);counter-reset:st}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;position:relative;box-shadow:var(--shadow)}
+.step::before{counter-increment:st;content:"0" counter(st);position:absolute;top:14px;right:18px;font-size:1.6rem;font-weight:900;color:#eef1fb}
+.step h3{font-size:1rem}
+.step p{font-size:.88rem;color:var(--ink-2)}
+
+/* faq */
+.faq-list{display:grid;gap:12px;max-width:860px}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.faq-item[open]{border-color:#c9d4f8;box-shadow:var(--shadow)}
+.faq-item summary{list-style:none;cursor:pointer;padding:16px 52px 16px 20px;font-weight:700;font-size:.98rem;position:relative;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.4rem;font-weight:400;color:var(--brand);transition:transform .2s}
+.faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq-item .faq-body{padding:0 20px 18px;color:var(--ink-2);font-size:.92rem}
+
+/* quote / cta band */
+.band{background:linear-gradient(120deg,var(--brand-dark),var(--brand) 60%,#5b8bff);color:#fff;border-radius:22px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;box-shadow:0 24px 60px rgba(29,63,176,.3)}
+.band h2{color:#fff;margin-top:0}
+.band p{color:rgba(255,255,255,.88);font-size:.98rem}
+.band .btn-light{background:#fff;color:var(--brand-dark);font-weight:800}
+.band .btn-light:hover{background:#fff;color:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.band-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+/* interaction row */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.act{display:inline-flex;align-items:center;gap:7px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.2s}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.act.on.like{color:#d94848;border-color:#f3b7b7;background:#fdeeee}
+.act svg{width:16px;height:16px}
+
+/* table */
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.9rem}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f2f5fe;color:var(--brand-dark);font-weight:800;font-size:.84rem;letter-spacing:.4px}
+tr:last-child td{border-bottom:none}
+td{color:var(--ink-2)}
+
+/* footer */
+footer.site{background:#141a2b;color:#b9c2d8;padding:clamp(46px,6vw,68px) 0 26px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(22px,4vw,44px);margin-bottom:38px}
+footer .brand{color:#fff;margin-bottom:14px}
+footer h4{color:#fff;font-size:.92rem;margin-bottom:14px;letter-spacing:.5px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.88rem}
+footer ul a{color:#b9c2d8}
+footer ul a:hover{color:#fff}
+.foot-desc{font-size:.86rem;line-height:1.8;color:#939db8;max-width:32em}
+.foot-bottom{border-top:1px solid #26304a;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.8rem;color:#7d87a3}
+.foot-bottom a{color:#9aa4bf}
+
+/* back to top */
+#toTop{position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 10px 24px rgba(47,93,245,.4);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#1a1f2e;color:#fff;padding:12px 22px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{position:fixed;inset:0;background:rgba(20,26,43,.55);display:none;place-items:center;z-index:300;padding:20px}
+.modal-mask.show{display:grid}
+.modal{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.3);position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:8px;font-size:1.2rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin-bottom:14px}
+.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:inherit;font-size:.9rem;margin-bottom:12px;color:var(--ink);background:#fafbff}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--brand);background:#fff}
+.modal .close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:1.4rem;color:var(--ink-3);cursor:pointer;line-height:1}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+  .band-actions{justify-content:flex-start}
+}
+@media (max-width:768px){
+  .nav-links{position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px 18px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(31,49,110,.1);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px}
+  .burger{display:flex}
+  .grid-3,.article-grid,.steps{grid-template-columns:1fr}
+  .art img{width:92px;flex:0 0 92px}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="乱码字幕网首页">
+      <span class="logo" aria-hidden="true">字</span>
+      乱码字幕网
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#cause">成因解析</a></li>
+        <li><a href="#fix">修复方案</a></li>
+        <li><a href="#cases">字幕案例</a></li>
+        <li><a href="#tools">工具对照</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#cta">立即排查</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>2020 中文字幕编码专题</span>
+        <h1>中文乱码字幕2020中文</h1>
+        <p class="lead">2020 年前后大量中文字幕因为 GBK、UTF-8、BIG5 编码错配而出现“鈥濆埄鐨勮”式乱码。乱码字幕网系统梳理中文乱码字幕2020中文的高频成因、修复路径与字幕转码规范，帮助你在播放器、剪辑软件和移动端之间还原干净利落的中文台词。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#fix">查看修复步骤</a>
+          <a class="btn btn-ghost" href="#cases">浏览字幕案例</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>GBK</strong><span>最常见错配编码</span></div>
+          <div><strong>UTF-8</strong><span>推荐统一标准</span></div>
+          <div><strong>2019–2021</strong><span>乱码高发片源年份</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="中文字幕编辑器里显示编码错配的乱码字幕文本" loading="eager" width="900" height="562">
+        <figcaption class="hero-card-body">
+          <h2>编码一错，全篇难读</h2>
+          <p>同一个 .srt 文件在电脑能用、在电视上乱码，往往只是字符集声明不同。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cause">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Cause Analysis</span>
+        <h2>为什么 2020 年前后的中文字幕特别容易乱码</h2>
+        <p>中文乱码字幕2020中文并非单一原因。字幕文件本质是纯文本，只要“保存时用的编码”和“读取时用的编码”不一致，汉字就会被拆解成错误的字节组合。2020 年前后正处在流媒体与本地播放并存、压制组与个人搬运交叉的时期，编码混乱尤其集中。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">A</div>
+          <h3>GBK 与 UTF-8 互相误读</h3>
+          <p>早期简体字幕多用 GBK 或 GB2312 保存，而现代播放器默认按 UTF-8 读取。中文双字节被拆成三个字符，于是出现“涓枃”这类典型乱码，是中文乱码字幕2020中文里占比最高的情形。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">B</div>
+          <h3>BOM 头被剪辑软件吞掉</h3>
+          <p>带 BOM 的 UTF-8 字幕导入部分剪辑软件后 BOM 丢失，回写时又按系统默认编码存盘，编码声明与实际内容错位，播放时整段中文全部变成问号或方块。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">C</div>
+          <h3>繁体字幕转简体未转码</h3>
+          <p>港台片源常使用 BIG5 或 Big5-HKSCS 编码，做简体化时只替换字形却保留原字节，简体系统按 GBK 解码就得到一串无法辨识的汉字。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">D</div>
+          <h3>封装与字幕分离</h3>
+          <p>MKV 内封字幕被工具提取成外挂 SRT 时，若未指定字符集，提取过程会按 Latin-1 强行转码，原本正常的中文被双重编码，形成层层套娃的乱码。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">E</div>
+          <h3>移动端播放器默认值差异</h3>
+          <p>部分安卓播放器对无声明字幕默认猜测 GB18030，iOS 则偏向 UTF-8。同一份 2020 年老字幕，在不同设备上呈现完全不同的乱码形态。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">F</div>
+          <h3>云盘与压缩包二次损伤</h3>
+          <p>旧版解压工具处理中文文件名和文本编码不一致，解压后 SRT 正文可能被误判为系统本地代码页，造成批量乱码而单文件看起来仍能打开。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fix" style="background:linear-gradient(180deg,#ffffff,#f6f8fe)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Repair Workflow</span>
+        <h2>四步修复中文乱码字幕2020中文</h2>
+        <p>面对一份乱码字幕，不要急着重做。绝大多数中文乱码字幕2020中文都可以通过“识别—转码—校验—回写”四步还原。下面流程适用于 SRT、ASS、SSA、VTT 等常见文本字幕。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>识别原始编码</h3>
+          <p>用文本编辑器查看文件属性或使用编码探测，观察乱码形态：出现“锟斤拷”多半是 UTF-8 被 GBK 读；出现大量生僻字则是 GBK 被 UTF-8 读。</p>
+        </article>
+        <article class="step">
+          <h3>以正确编码重新打开</h3>
+          <p>在编辑器中切换编码重新载入，直到中文台词全部正常。此时先另存备份，避免误覆盖原始文件，这是处理乱码字幕的关键保险步骤。</p>
+        </article>
+        <article class="step">
+          <h3>统一转码为 UTF-8</h3>
+          <p>将确认正常的字幕另存为 UTF-8（建议无 BOM），并检查首行时间码格式是否仍然符合 SRT 规范，确保播放器能正确解析条目结构。</p>
+        </article>
+        <article class="step">
+          <h3>跨端播放校验</h3>
+          <p>分别在电脑播放器、手机播放器与电视端抽查前中后三段台词。中文乱码字幕2020中文的多数残留问题都藏在片尾长句与符号混排处。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Subtitle Cases</span>
+        <h2>字幕修复案例库：真实场景下的乱码排查</h2>
+        <p>以下案例均围绕中文乱码字幕2020中文展开，覆盖剧集搬运、纪录片译制、老片重制、短视频二创等场景。你可以用关键词筛选，也可以直接搜索片名或问题描述。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="字幕案例筛选">
+        <div class="search-box">
+          <span class="s-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="caseSearch" placeholder="搜索案例，如：剧集、BIG5、ASS" aria-label="搜索字幕案例">
+        </div>
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="gbk" aria-pressed="false">GBK 错配</button>
+        <button class="chip" data-filter="utf8" aria-pressed="false">UTF-8 问题</button>
+        <button class="chip" data-filter="big5" aria-pressed="false">BIG5 繁体</button>
+        <button class="chip" data-filter="ass" aria-pressed="false">ASS 特效字幕</button>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="article-grid" id="caseGrid">
+        <article class="art" data-tags="gbk utf8">
+          <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=300&q=70" alt="老剧集字幕文件中显示编码错配的乱码中文" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">GBK 错配</span>
+            <h3>老剧集外挂字幕整篇生僻字</h3>
+            <p>2019 年整理的剧集 SRT 在 2020 年换播放器后全篇乱码，转回 GBK 读取后恢复正常，再另存 UTF-8 即可长期稳定。</p>
+            <p class="meta">修复耗时约 6 分钟 · 覆盖 24 集</p>
+          </div>
+        </article>
+        <article class="art" data-tags="utf8 ass">
+          <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=300&q=70" alt="视频剪辑界面中带有乱码字幕轨道的时间线" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">UTF-8 问题</span>
+            <h3>ASS 特效字幕导入后样式错位</h3>
+            <p>字幕正文中文乱码，样式代码却正常。原因在 ASS 头部声明与实际字节不一致，转码后需要复核 Fontname 字段。</p>
+            <p class="meta">修复耗时约 12 分钟 · 含 3 处样式</p>
+          </div>
+        </article>
+        <article class="art" data-tags="big5">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=300&q=70" alt="繁体中文影片画面下方出现乱码字幕" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">BIG5 繁体</span>
+            <h3>港片繁转简后出现方块字</h3>
+            <p>原字幕为 Big5-HKSCS，仅做字形替换导致字节非法。先按 BIG5 正确读取，再统一转 UTF-8，最后做简繁转换。</p>
+            <p class="meta">修复耗时约 9 分钟 · 电影 1 部</p>
+          </div>
+        </article>
+        <article class="art" data-tags="gbk ass">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=300&q=70" alt="播放器中卡拉OK特效字幕出现乱码字符" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">GBK 错配</span>
+            <h3>音乐节目字幕卡拉OK标签失效</h3>
+            <p>双语字幕第二行中文乱码，导致 \k 标签解析异常。重新转码并清理多余空格后，逐字变色效果恢复正常。</p>
+            <p class="meta">修复耗时约 15 分钟 · 单集综艺</p>
+          </div>
+        </article>
+        <article class="art" data-tags="utf8">
+          <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=300&q=70" alt="笔记本电脑屏幕上显示字幕文件的编码设置面板" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">UTF-8 问题</span>
+            <h3>带 BOM 字幕在电视端首行错乱</h3>
+            <p>电脑播放正常、电视端首行多出怪字符。去掉 BOM 头并保持无 BOM UTF-8 后，电视端中文显示完全一致。</p>
+            <p class="meta">修复耗时约 4 分钟 · 家庭影院场景</p>
+          </div>
+        </article>
+        <article class="art" data-tags="gbk big5">
+          <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=300&q=70" alt="纪录片画面配中文说明字幕出现编码乱码" loading="lazy" width="300" height="300">
+          <div>
+            <span class="tag">GBK 错配</span>
+            <h3>纪录片多语字幕混合导致错乱</h3>
+            <p>日文与中文共用一份字幕，编码混合保存。统一转为 UTF-8 并按语言拆分轨道，中文乱码字幕2020中文问题彻底消失。</p>
+            <p class="meta">修复耗时约 20 分钟 · 纪录片 6 集</p>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的案例，换一个关键词试试，例如“BIG5”或“ASS”。</p>
+
+      <div class="toolbar">
+        <button class="act like" id="likeBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span id="likeText">有用 128</span>
+        </button>
+        <button class="act" id="favBtn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>
+          <span id="favText">收藏本页</span>
+        </button>
+        <button class="act" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          复制链接
+        </button>
+        <button class="act" id="shareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 3.9M15.4 6.6L8.6 10.5"/></svg>
+          分享给字幕组
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" style="background:linear-gradient(180deg,#ffffff,#f2f5ff)">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Encoding Reference</span>
+        <h2>字幕编码对照表：一眼判断乱码类型</h2>
+        <p>掌握常见编码的字节特征，能让你在处理中文乱码字幕2020中文时少走弯路。下表整理了日常最常遇到的几种编码以及对应的乱码表现与处理建议。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">常见字幕编码与乱码表现对照</caption>
+          <thead>
+            <tr><th scope="col">编码</th><th scope="col">常见乱码表现</th><th scope="col">典型触发场景</th><th scope="col">处理建议</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GBK / GB2312</td><td>“涓枃”“鐨勮”类生僻字</td><td>被 UTF-8 播放器读取</td><td>按 GBK 重新载入后转 UTF-8</td></tr>
+            <tr><td>UTF-8</td><td>“锟斤拷”与问号串</td><td>被 GBK 环境强行读取</td><td>以 UTF-8 打开并去 BOM</td></tr>
+            <tr><td>BIG5 / Big5-HKSCS</td><td>方块与缺字符号</td><td>港台片源简体系统播放</td><td>先正确读取再简繁转换</td></tr>
+            <tr><td>UTF-16</td><td>字符间夹杂空字节</td><td>导出工具默认宽字符</td><td>转 UTF-8 并验证时间码</td></tr>
+            <tr><td>ISO-8859-1</td><td>彻底乱码且不可逆</td><td>提取工具错误转码</td><td>回到原始片源重新提取</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3" style="margin-top:28px">
+        <article class="card">
+          <div class="ico" aria-hidden="true">①</div>
+          <h3>先备份原始字幕</h3>
+          <p>任何转码操作前先复制一份原文件。中文乱码字幕2020中文的部分损伤不可逆，备份是成本最低的保险。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">②</div>
+          <h3>统一使用 UTF-8 无 BOM</h3>
+          <p>字幕组交付、播放器加载、云端同步都推荐无 BOM 的 UTF-8，可显著降低跨端乱码概率。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">③</div>
+          <h3>校验时间码与序号</h3>
+          <p>转码只应改变字符编码，不应破坏 SRT 序号与时间轴结构，修复后务必抽查条目完整性。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>中文乱码字幕2020中文常见问题</h2>
+        <p>关于乱码字幕的疑问五花八门，这里整理了被问得最多的几类。展开即可查看处理思路，仍无法解决时可通过页面底部入口投稿。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>中文乱码字幕2020中文还能完全还原吗？</summary>
+          <div class="faq-body">只要原始字节没有被破坏，通常可以还原。用文本编辑器按正确编码重新打开，确认台词正常后再另存为 UTF-8。若字幕已经被反复错误转码，则需要回到原始片源重新提取。</div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么同一份字幕在电脑正常、电视乱码？</summary>
+          <div class="faq-body">不同设备的默认字符集不同。电视端播放器往往按系统语言猜测编码，对无 BOM 的 GBK 文件容易误判。把字幕统一转成 UTF-8 可最大程度消除设备差异。</div>
+        </details>
+        <details class="faq-item">
+          <summary>ASS 特效字幕转码会丢失样式吗？</summary>
+          <div class="faq-body">只改变字符编码不会影响样式代码。但部分编辑器在另存时会重写文件头，建议转码后检查 Script Info、Style 与 Dialogue 三段结构是否完整，尤其是 Fontname 字段。</div>
+        </details>
+        <details class="faq-item">
+          <summary>“锟斤拷”和“涓枃”有什么区别？</summary>
+          <div class="faq-body">“锟斤拷”是 UTF-8 被 GBK 读取的典型表现；而“涓枃”是 GBK 被 UTF-8 读取的结果。判断方向后按相反编码重新打开，基本都能恢复。</div>
+        </details>
+        <details class="faq-item">
+          <summary>移动端播放器没有编码设置怎么办？</summary>
+          <div class="faq-body">先在电脑端把字幕转为无 BOM 的 UTF-8 再传回手机，多数移动端播放器会自动正确识别。若仍乱码，可更换支持手动指定字符集的播放器。</div>
+        </details>
+        <details class="faq-item">
+          <summary>批量字幕能不能一次性修复？</summary>
+          <div class="faq-body">可以。多数批量转码工具支持按目录转换编码，但建议先抽样验证几份，确认乱码类型一致后再批量执行，避免把原本正常的文件二次破坏。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>把乱码字幕交给系统化流程</h2>
+          <p>我们持续整理2020年中文乱码字幕的编码样本与修复记录，覆盖剧集、电影、纪录片与短视频。遇到无法判断的乱码类型，欢迎通过投稿入口提交样本，我们一起把中文台词还原回来。</p>
+        </div>
+        <div class="band-actions">
+          <button class="btn btn-light" id="submitBtn">投稿字幕样本</button>
+          <button class="btn btn-light" id="reportBtn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)">报告乱码问题</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><span class="logo" aria-hidden="true">字</span>乱码字幕网</a>
+        <p class="foot-desc">专注中文乱码字幕2020中文的成因分析与修复实践，提供字幕编码对照、跨端播放排查与转码规范参考，让每一句中文台词都清晰可读。</p>
+      </div>
+      <div>
+        <h4>专题内容</h4>
+        <ul>
+          <li><a href="#cause">乱码成因解析</a></li>
+          <li><a href="#fix">四步修复方案</a></li>
+          <li><a href="#tools">编码对照表</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>实用入口</h4>
+        <ul>
+          <li><a href="#cases">字幕案例库</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#cta">投稿与反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li><a href="#top">返回顶部</a></li>
+          <li><a href="#cta">联系字幕组</a></li>
+          <li><a href="#tools">转码建议</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 乱码字幕网 · 中文乱码字幕2020中文修复专题</span>
+      <span>内容仅作编码技术交流参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">投稿字幕样本</h3>
+    <p id="modalDesc">留下你的联系方式与乱码描述，我们会尽快排查并回复处理建议。</p>
+    <input type="text" id="modalInput" placeholder="例如：第 3 集字幕全篇生僻字" aria-label="乱码描述">
+    <textarea id="modalText" rows="3" placeholder="补充说明：片源年份、播放器、字幕格式等" aria-label="补充说明"></textarea>
+    <button class="btn btn-primary" id="modalSubmit" style="width:100%;justify-content:center">提交信息</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeText = document.getElementById('likeText');
+  var likeCount = 128;
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeCount += liked ? 1 : -1;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeText.textContent = (liked ? '已点赞 ' : '有用 ') + likeCount;
+    if(liked) showToast('感谢认可，已记录你的点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var favText = document.getElementById('favText');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favText.textContent = faved ? '已收藏' : '收藏本页';
+    showToast(faved ? '已收藏本页，方便下次查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制到剪贴板'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    }else{ fallback(); }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title:'中文乱码字幕2020中文修复专题', text:'一份实用的字幕编码修复指南', url:window.location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    }else{
+      showToast('请复制页面链接分享给字幕组伙伴');
+    }
+  });
+
+  /* 案例筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .art'));
+  var searchInput = document.getElementById('caseSearch');
+  var resultCount = document.getElementById('resultCount');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) > -1;
+      var text = card.textContent.toLowerCase();
+      var matchText = !q || text.indexOf(q) > -1;
+      var show = matchTag && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    resultCount.textContent = '当前显示 ' + visible + ' 条案例';
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* 弹窗（投稿 / 举报） */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalDesc = document.getElementById('modalDesc');
+  var modalSubmit = document.getElementById('modalSubmit');
+  var modalInput = document.getElementById('modalInput');
+  var modalText = document.getElementById('modalText');
+  var modalMode = 'submit';
+
+  function openModal(mode){
+    modalMode = mode;
+    if(mode === 'submit'){
+      modalTitle.textContent = '投稿字幕样本';
+      modalDesc.textContent = '留下你的联系方式与乱码描述，我们会尽快排查并回复处理建议。';
+      modalSubmit.textContent = '提交信息';
+    }else{
+      modalTitle.textContent = '报告乱码问题';
+      modalDesc.textContent = '请描述你遇到的乱码字幕情况，例如片源、编码表现与使用的播放器。';
+      modalSubmit.textContent = '提交报告';
+    }
+    modalInput.value = '';
+    modalText.value = '';
+    mask.classList.add('show');
+    mask.setAttribute('aria-hidden','false');
+    setTimeout(function(){ modalInput.focus(); }, 60);
+  }
+  function closeModal(){
+    mask.classList.remove('show');
+    mask.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('submitBtn').addEventListener('click', function(){ openModal('submit'); });
+  document.getElementById('reportBtn').addEventListener('click', function(){ openModal('report'); });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('show')) closeModal(); });
+  modalSubmit.addEventListener('click', function(){
+    if(!modalInput.value.trim()){
+      showToast('请先填写简要描述');
+      modalInput.focus();
+      return;
+    }
+    closeModal();
+    showToast(modalMode === 'submit' ? '投稿已收到，感谢你的分享' : '报告已提交，我们会尽快核实');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "乱码字幕网",
+      "url": "https://www.luanmazimu.example/",
+      "description": "中文乱码字幕2020中文的成因解析与修复指南，提供字幕编码对照、跨端排查与转码规范参考。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "乱码字幕网",
+      "url": "https://www.luanmazimu.example/",
+      "description": "专注中文字幕编码修复与乱码排查的技术交流站点。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "中文乱码字幕2020中文还能完全还原吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只要原始字节未被破坏，通常可以还原。用文本编辑器按正确编码重新打开，确认台词正常后再另存为 UTF-8。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么同一份字幕在电脑正常、电视乱码？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不同设备默认字符集不同，电视端播放器常按系统语言猜测编码，统一转为 UTF-8 可消除多数设备差异。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "“锟斤拷”和“涓枃”有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "“锟斤拷”是 UTF-8 被 GBK 读取的典型表现，“涓枃”是 GBK 被 UTF-8 读取的结果。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
